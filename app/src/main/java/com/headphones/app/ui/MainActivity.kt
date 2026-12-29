@@ -444,7 +444,12 @@ private fun DeviceHomeScreen(
                 }
 
                 SurfaceCard(title = "Use time") {
-                    UseTimeBlock(sessionState.useTimes, connected)
+                    UseTimeBlock(
+                        times = sessionState.useTimes,
+                        ready = sessionState.useTimeReady,
+                        connected = connected,
+                        onRetry = { session.refresh() },
+                    )
                 }
 
                 SurfaceCard(title = "Noise control") {
@@ -706,7 +711,12 @@ private fun defaultKeyLabel(ear: Int, action: Int): String = when (action) {
 }
 
 @Composable
-private fun UseTimeBlock(times: List<UseTimeEntry>, connected: Boolean) {
+private fun UseTimeBlock(
+    times: List<UseTimeEntry>,
+    ready: Boolean,
+    connected: Boolean,
+    onRetry: () -> Unit,
+) {
     if (!connected) {
         Text(
             text = "Connect to load wear stats",
@@ -716,33 +726,50 @@ private fun UseTimeBlock(times: List<UseTimeEntry>, connected: Boolean) {
         )
         return
     }
-    if (times.isEmpty()) {
+    val left = times.firstOrNull { it.role == 1 }
+    val right = times.firstOrNull { it.role == 2 }
+    Column(modifier = Mod.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
+        Row(
+            modifier = Mod.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+        ) {
+            UseTimeEarColumn(
+                label = "Left",
+                value = if (ready) (left?.formatted ?: "0m") else "…",
+            )
+            UseTimeEarColumn(
+                label = "Right",
+                value = if (ready) (right?.formatted ?: "0m") else "…",
+            )
+        }
+        if (!ready) {
+            Text(
+                text = "Reading wear time… tap to retry",
+                modifier = Mod
+                    .fillMaxWidth()
+                    .clickable(onClick = onRetry)
+                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
+        }
+    }
+}
+
+@Composable
+private fun UseTimeEarColumn(label: String, value: String) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
-            text = "Loading wear time…",
-            modifier = Mod.padding(horizontal = 20.dp, vertical = 10.dp),
-            style = MaterialTheme.typography.bodySmall,
+            text = label,
+            style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        return
-    }
-    Row(
-        modifier = Mod.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
-        horizontalArrangement = Arrangement.SpaceEvenly,
-    ) {
-        times.forEach { entry ->
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    text = if (entry.role == 2) "Right" else "Left",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Text(
-                    text = entry.formatted,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-            }
-        }
+        Text(
+            text = value,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
     }
 }
 

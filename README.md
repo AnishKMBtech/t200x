@@ -4,7 +4,7 @@ Personal Android client for **realme Buds T200x** (model `065852`). Local Blueto
 
 **Developer:** [AnishKMBtech](https://github.com/AnishKMBtech)  
 **Package:** `com.headphones.t200x`  
-**version:** 1.0.1  
+**version:** 1.0.2  
 **Release APK:** [`release/BudsT200x-release.apk`](release/BudsT200x-release.apk)
 
 Based on the T200 personal client, retargeted with T200x product config / RUS from realme Link and a T200x hero render. Link does **not** ship a GLB in the APK — 3D is CDN-loaded at runtime — so the app uses a static product hero like the T200 build.
@@ -51,4 +51,5 @@ adb shell am start -n com.headphones.t200x/com.headphones.app.ui.MainActivity
 ```
 
 Force-stop **realme Link** if SPP connect fails.
+
 

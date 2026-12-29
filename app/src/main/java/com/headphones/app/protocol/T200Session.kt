@@ -37,6 +37,8 @@ data class T200SessionState(
     val findPhoneRinging: Boolean = false,
     val keyBindings: List<KeyBinding> = emptyList(),
     val useTimes: List<UseTimeEntry> = emptyList(),
+    /** True after a successful GET_USE_TIME (296) parse — distinguishes "not yet" from 0m. */
+    val useTimeReady: Boolean = false,
     val dualDevices: List<DualDevice> = emptyList(),
     val lastError: String? = null,
     val lastEvent: String? = null,
@@ -174,6 +176,8 @@ class T200Session(context: Context) {
                 lastEvent = reason?.let { r -> "disconnected: $r" },
                 findMode = false,
                 findPhoneRinging = false,
+                useTimes = emptyList(),
+                useTimeReady = false,
             )
         }
     }
@@ -546,12 +550,18 @@ class T200Session(context: Context) {
     private fun startPolling() {
         pollJob?.cancel()
         pollJob = scope.launch {
+            var tick = 0
             while (isActive) {
-                delay(15_000)
+                delay(12_000)
                 if (_state.value.sppState == TlSppClient.State.Connected) {
                     withContext(Dispatchers.IO) {
                         client?.send(TlCommands.GET_BATTERY)
+                        // Use-time is easy to miss on the first bootstrap; refresh regularly.
+                        if (tick % 2 == 0 || !_state.value.useTimeReady) {
+                            client?.send(TlCommands.GET_USE_TIME)
+                        }
                     }
+                    tick++
                 }
             }
         }
@@ -718,7 +728,24 @@ class T200Session(context: Context) {
                 Log.i(TAG, "useTime payload=${packet.payload.toHex()}")
                 val times = parseUseTimePayload(packet.payload)
                 if (times != null) {
-                    _state.update { it.copy(useTimes = times, lastEvent = "use time updated") }
+                    Log.i(
+                        TAG,
+                        "useTime parsed=" + times.joinToString { "${it.roleLabel}:${it.minutes}m" },
+                    )
+                    _state.update {
+                        it.copy(
+                            useTimes = times,
+                            useTimeReady = true,
+                            lastEvent = "use time updated",
+                        )
+                    }
+                } else {
+                    Log.w(TAG, "useTime parse fail len=${packet.payload.size}")
+                    // Retry once shortly after a bad/empty frame.
+                    scope.launch {
+                        delay(400)
+                        client?.send(TlCommands.GET_USE_TIME)
+                    }
                 }
             }
             else -> {

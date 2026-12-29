@@ -342,23 +342,52 @@ fun parseEqPayload(payload: ByteArray): EqPreset? {
     return EqPreset.fromProtocol(payload[1].toInt() and 0xFF)
 }
 
+/**
+ * Link PollCommandManager.s0 / CommandUtil.o:
+ * payload = [status][count][role u8][minutes u32 LE]… (5 bytes per ear).
+ * Role map (ParamsConverter.f): 1=Left, 2=Right, 3=Case.
+ * Some notify paths omit status — fall back to count-at-0.
+ */
 fun parseUseTimePayload(payload: ByteArray): List<UseTimeEntry>? {
-    if (payload.size < 2) return null
-    if ((payload[0].toInt() and 0xFF) != 0) return null
-    val count = payload[1].toInt() and 0xFF
-    if (count <= 0 || payload.size < 2 + count * 5) return null
-    val out = ArrayList<UseTimeEntry>(count)
-    var offset = 2
+    parseUseTimeAt(payload, countOffset = 1, requireStatusOk = true)?.let { return it }
+    return parseUseTimeAt(payload, countOffset = 0, requireStatusOk = false)
+}
+
+private fun parseUseTimeAt(
+    payload: ByteArray,
+    countOffset: Int,
+    requireStatusOk: Boolean,
+): List<UseTimeEntry>? {
+    if (payload.size <= countOffset) return null
+    if (requireStatusOk) {
+        if ((payload[0].toInt() and 0xFF) != 0) return null
+    }
+    val count = payload[countOffset].toInt() and 0xFF
+    val dataStart = countOffset + 1
+    if (count <= 0 || payload.size < dataStart + count * 5) return null
+
+    var left: Int? = null
+    var right: Int? = null
+    var offset = dataStart
     repeat(count) {
         val role = payload[offset].toInt() and 0xFF
-        val minutes = TlPacket.readLe(payload, offset + 1, 4)
-        // Roles 1/2 = left/right earbuds. Skip empty case/unknown slots.
-        if (role == 1 || role == 2) {
-            out += UseTimeEntry(role, minutes)
+        var minutes = TlPacket.readLe(payload, offset + 1, 4)
+        // Guard: a few firmwares have reported seconds; Link UI expects minutes.
+        if (minutes > 100_000) minutes /= 60
+        if (minutes < 0) minutes = 0
+        when (role) {
+            1 -> left = minutes
+            2 -> right = minutes
+            // Rare 0-based variants
+            0 -> if (left == null) left = minutes
         }
         offset += 5
     }
-    return out
+    // Always surface L/R so the UI never sticks on "Loading…" after a valid reply.
+    return listOf(
+        UseTimeEntry(1, left ?: 0),
+        UseTimeEntry(2, right ?: 0),
+    )
 }
 
 fun encodeKeyFunctionPayload(bindings: List<KeyBinding>): ByteArray {
