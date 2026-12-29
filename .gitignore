@@ -1,0 +1,13 @@
+/.gradle/
+**/build/
+/local.properties
+/.idea/
+*.iml
+.DS_Store
+captures/
+*.apk.idsig
+*.hprof
+.cxx/
+.tmp-aar/
+.tmp-pics/
+app/release/output-metadata.json

@@ -1,0 +1,177 @@
+{
+    "androidConfig": {
+        "delaySppConnect": "0",
+        "modelId": "067C52",
+        "sdkVendor": "VENDOR_TL",
+        "sppUUIDType": "TYPE_DEFAULT",
+        "supportMyDevice": "1"
+    },
+    "canUploadLog": -1,
+    "headsetOtaConfig": {
+        "forceUpdateAfterOtaFail": 0,
+        "otaState": 1,
+        "supportBreakpointResume": 1
+    },
+    "productAttr": {
+        "deviceType": "TYPE_TWS",
+        "noiseControlProtocol": "PROTOCOL_STANDARD",
+        "pullSwitchProtocol": "PROTOCOL_STANDARD",
+        "operationGuide": 1,
+        "registerAllNotifyAtOnce": "PROTOCOL_STANDARD",
+        "singleHeadsetBasic": "BATTERY"
+    },
+    "viewItems": [
+        {
+            "itemType": "GROUP_DEVICE_3D"
+        },
+        {
+            "itemType": "GROUP_HEADER_BATTERY"
+        },
+        {
+            "itemType": "GROUP_SOUND_EFFECT",
+            "subItems": [
+                {
+                    "itemType": "ITEM_SOUND_EFFECT_CONFIG"
+                },
+                {
+                    "itemType": "ITEM_SOUND_ENHANCE",
+                    "supportRegions": [
+                        "3"
+                    ]
+                }
+            ]
+        },
+        {
+            "itemType": "GROUP_OTHER",
+            "subItems": [
+                {
+                    "itemType": "ITEM_GAME_MODE"
+                },
+                {
+                    "itemType": "ITEM_PERSONALIZED_THEME"
+                },
+                {
+                    "itemType": "ITEM_KEY_SETTING"
+                },
+                {
+                    "itemType": "ITEM_DOUBLE_DEVICE_CONNECT_CONFIG"
+                }
+            ]
+        },
+        {
+            "itemType": "GROUP_KEY_LEFT",
+            "subItems": [
+                {
+                    "itemType": "ITEM_ACTION_DOUBLE_CLICK",
+                    "keyAction": {
+                        "actionType": "ITEM_ACTION_DOUBLE_CLICK",
+                        "optionValues": [
+                            "VALUE_PLAY_PAUSE",
+                            "VALUE_NEXT_SONG",
+                            "VALUE_PRE_SONG",
+                            "VALUE_VOLUME_INCREASE",
+                            "VALUE_VOLUME_REDUCE",
+                            "VALUE_AUDIO_ASSISTANT",
+                            "VALUE_OFF"
+                        ]
+                    }
+                },
+                {
+                    "itemType": "ITEM_ACTION_TRI_CLICK",
+                    "keyAction": {
+                        "actionType": "ITEM_ACTION_TRI_CLICK",
+                        "optionValues": [
+                            "VALUE_PLAY_PAUSE",
+                            "VALUE_NEXT_SONG",
+                            "VALUE_PRE_SONG",
+                            "VALUE_VOLUME_INCREASE",
+                            "VALUE_VOLUME_REDUCE",
+                            "VALUE_AUDIO_ASSISTANT",
+                            "VALUE_OFF"
+                        ]
+                    }
+                },
+                {
+                    "itemType": "ITEM_ACTION_LONG_CLICK_1S",
+                    "keyAction": {
+                        "actionType": "ITEM_ACTION_LONG_CLICK_1S",
+                        "optionValues": [
+                            "VALUE_PLAY_PAUSE",
+                            "VALUE_NEXT_SONG",
+                            "VALUE_PRE_SONG",
+                            "VALUE_VOLUME_INCREASE",
+                            "VALUE_VOLUME_REDUCE",
+                            "VALUE_AUDIO_ASSISTANT",
+                            "VALUE_OFF"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "itemType": "GROUP_KEY_RIGHT",
+            "subItems": [
+                {
+                    "itemType": "ITEM_ACTION_DOUBLE_CLICK",
+                    "keyAction": {
+                        "actionType": "ITEM_ACTION_DOUBLE_CLICK",
+                        "optionValues": [
+                            "VALUE_PLAY_PAUSE",
+                            "VALUE_NEXT_SONG",
+                            "VALUE_PRE_SONG",
+                            "VALUE_VOLUME_INCREASE",
+                            "VALUE_VOLUME_REDUCE",
+                            "VALUE_AUDIO_ASSISTANT",
+                            "VALUE_OFF"
+                        ]
+                    }
+                },
+                {
+                    "itemType": "ITEM_ACTION_TRI_CLICK",
+                    "keyAction": {
+                        "actionType": "ITEM_ACTION_TRI_CLICK",
+                        "optionValues": [
+                            "VALUE_PLAY_PAUSE",
+                            "VALUE_NEXT_SONG",
+                            "VALUE_PRE_SONG",
+                            "VALUE_VOLUME_INCREASE",
+                            "VALUE_VOLUME_REDUCE",
+                            "VALUE_AUDIO_ASSISTANT",
+                            "VALUE_OFF"
+                        ]
+                    }
+                },
+                {
+                    "itemType": "ITEM_ACTION_LONG_CLICK_1S",
+                    "keyAction": {
+                        "actionType": "ITEM_ACTION_LONG_CLICK_1S",
+                        "optionValues": [
+                            "VALUE_PLAY_PAUSE",
+                            "VALUE_NEXT_SONG",
+                            "VALUE_PRE_SONG",
+                            "VALUE_VOLUME_INCREASE",
+                            "VALUE_VOLUME_REDUCE",
+                            "VALUE_AUDIO_ASSISTANT",
+                            "VALUE_OFF"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "itemType": "GROUP_KEY_LEFT_RIGHT",
+            "subItems": [
+                {
+                    "itemType": "ITEM_ACTION_LONG_CLICK_1S",
+                    "keyAction": {
+                        "actionType": "ITEM_ACTION_LONG_CLICK_1S",
+                        "optionValues": [
+                            "VALUE_GAME_MODEL",
+                            "VALUE_OFF"
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}
