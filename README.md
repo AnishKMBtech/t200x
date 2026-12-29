@@ -1,10 +1,10 @@
-# realme Buds T200x — App Control
+﻿# realme Buds T200x — App Control
 
 Personal Android client for **realme Buds T200x** (model `065852`). Local Bluetooth SPP only — no cloud / realme Link account.
 
 **Developer:** [AnishKMBtech](https://github.com/AnishKMBtech)  
 **Package:** `com.headphones.t200x`  
-**Version:** 1.0.0  
+**version:** 1.0.1  
 **Release APK:** [`release/BudsT200x-release.apk`](release/BudsT200x-release.apk)
 
 Based on the T200 personal client, retargeted with T200x product config / RUS from realme Link and a T200x hero render. Link does **not** ship a GLB in the APK — 3D is CDN-loaded at runtime — so the app uses a static product hero like the T200 build.
@@ -32,7 +32,7 @@ Under `app/src/main/assets/t200/`:
 - `t200_device_rus_map.json` — device → RUS map
 - `t200x_rus_blob.bin` — headsetRusConfig blob for T200x
 
-Hero / launcher art: `res/drawable/hero_t200x.png` (+ mipmaps).
+Launcher icon: retained from the T200 app. In-app hero: interactive Filament 3D mesh (`assets/models/t200x_buds.glb`) — Link keeps official GLBs on CDN, not in the APK.
 
 ---
 
@@ -51,3 +51,4 @@ adb shell am start -n com.headphones.t200x/com.headphones.app.ui.MainActivity
 ```
 
 Force-stop **realme Link** if SPP connect fails.
+

@@ -748,23 +748,11 @@ private fun UseTimeBlock(times: List<UseTimeEntry>, connected: Boolean) {
 
 @Composable
 private fun ModelHero(sppConnected: Boolean, statusText: String) {
-    Column(
-        modifier = Mod.fillMaxWidth().padding(top = 2.dp, bottom = 4.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Image(
-            painter = painterResource(R.drawable.hero_t200x),
-            contentDescription = "Buds T200x",
-            modifier = Mod.fillMaxWidth().height(210.dp).padding(horizontal = 28.dp),
-            contentScale = ContentScale.Fit,
-        )
-        Text(
-            text = statusText,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (sppConnected) 1f else 0.65f),
-            modifier = Mod.padding(top = 4.dp),
-        )
-    }
+    BudsHero3D(
+        sppConnected = sppConnected,
+        statusText = statusText,
+        modifier = Mod.padding(top = 2.dp, bottom = 4.dp),
+    )
 }
 
 @Composable
